@@ -21,6 +21,7 @@ $(".btn").click(function(){
     // var userClick = userClickedPattern[userClickedPattern.length-1];
     // console.log(userClick);
     playSound(userChosenColour);
+    animatePress(userChosenColour);
 });
 
 // to play sounds to the button clicked
@@ -28,3 +29,16 @@ function playSound(name){
     var sound = new Audio("sounds/"+name+".mp3");
     sound.play();
 };
+
+// animate user button clicks
+function animatePress(currentColour){
+    // adding class
+    $("#"+currentColour).addClass("pressed");
+
+    // removeing class
+    setTimeout(function(){
+        $("#"+currentColour).removeClass("pressed");
+    },100);
+
+    
+}
