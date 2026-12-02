@@ -9,16 +9,22 @@ function nextsequence(){
 
     // animate button with random Number
     $("#"+randomChosenColour).fadeOut(100).fadeIn(100);
-
-        var sound = new Audio("sounds/"+randomChosenColour+".mp3");
-    
-}
-nextsequence();
+    playSound(randomChosenColour);
+        
+};
 
 // to find which button is triggered
 $(".btn").click(function(){
     // console.log($("this").attr("id"));
     var userChosenColour = $(this).attr("id");
     userClickedPattern.push(userChosenColour);
-    console.log(userClickedPattern);
-})
+    // var userClick = userClickedPattern[userClickedPattern.length-1];
+    // console.log(userClick);
+    playSound(userChosenColour);
+});
+
+// to play sounds to the button clicked
+function playSound(name){
+    var sound = new Audio("sounds/"+name+".mp3");
+    sound.play();
+};
