@@ -2,7 +2,7 @@ var buttonColours = ["red", "blue", "green", "yellow"];
 var gamePattern = [];
 var userClickedPattern = [];
 var level = 0;
-var started = false;
+var started = true;
 
 function nextsequence(){
     userClickedPattern = [];
@@ -57,7 +57,7 @@ function animatePress(currentColour){
 
 // first time keypress
   $(document).keypress(function(){
-    if(!started){
+    if(started){
         nextsequence();
         $("#level-title").text("Level "+level);
         started = true;
@@ -101,5 +101,5 @@ function checkAnswers(currentLevel){
     function startOver(){
         level = 0;
         gamePattern = [];
-        started = false;
+        started = true;
     }
